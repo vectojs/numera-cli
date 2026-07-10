@@ -1,6 +1,6 @@
 {
   "name": "@vectojs/numera-cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Safe local-first workbook automation CLI for the Numera family.",
   "license": "MIT",
   "publishConfig": {
