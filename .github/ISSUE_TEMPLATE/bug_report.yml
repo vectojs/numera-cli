@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a reproducible Numera CLI problem.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: Include a redacted command, expected result, and actual stderr/stdout.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Workbook details
+      description: State the format, selected sheet/range, and whether the source file changed.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: "@vectojs/numera-cli@0.1.0"
+    validations:
+      required: true

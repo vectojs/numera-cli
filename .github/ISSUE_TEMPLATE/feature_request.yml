@@ -1,0 +1,19 @@
+name: Feature request
+description: Propose a safe local Numera automation capability.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and user intent
+      description: Explain the local workbook workflow and expected safety guarantees.
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Proposed command contract
+      description: Include command syntax, input/output formats, failure behavior, and atomicity.
+    validations:
+      required: true
