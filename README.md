@@ -13,7 +13,7 @@ perform an implicit in-place write.
 npm install --global @vectojs/numera-cli
 ```
 
-## Planned commands
+## Commands
 
 ```bash
 numera inspect budget.xlsx --json
@@ -23,6 +23,14 @@ numera set budget.xlsx "Sheet 1" B2 --number 42 --output budget-edited.xlsx
 
 `set` always requires a distinct output path. A successful command writes an
 atomically replaced output file, leaving the input untouched.
+
+All command output is JSON so shell scripts and future agent tools can consume
+it without screen scraping. `get` accepts either one A1 address or a normalized
+range such as `A1:C3`.
+
+`set` accepts exactly one explicit value mode: `--text`, `--number`,
+`--boolean true|false`, or `--formula`. Formula source gets a leading `=` when
+needed; no input type is inferred from a text argument.
 
 ## Formats
 

@@ -2,8 +2,10 @@
 
 All notable changes to this project are documented in this file.
 
-## 0.1.0
+## Unreleased
 
 ### Added
 
-- Initial independently governed Numera CLI package shell.
+- Safe local `inspect`, `get`, and explicit-output `set` commands for Numera
+  JSON, CSV, and XLSX workbooks.
+- Atomic same-directory output replacement and stable command diagnostics.
