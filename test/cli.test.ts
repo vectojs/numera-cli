@@ -96,3 +96,39 @@ test("round-trips a modified XLSX through published adapters", async () => {
   const edited = await loadWorkbook(output);
   expect(edited.workbook.activeSheet.model.getDisplay(0, 1)).toBe("15");
 });
+
+test("rejects multiple value flags without creating output", async () => {
+  const input = `${import.meta.dir}/multiple-values.numera.json`;
+  const output = `${import.meta.dir}/multiple-values-output.numera.json`;
+  paths.push(input, output);
+  const source = new Workbook({ name: "Budget" });
+  await Bun.write(input, toWorkbookJson(source));
+
+  const child = Bun.spawn(
+    [
+      process.execPath,
+      `${import.meta.dir}/../src/cli.ts`,
+      "set",
+      input,
+      "Budget",
+      "B2",
+      "--number",
+      "42",
+      "--text",
+      "silently-wins",
+      "--output",
+      output,
+    ],
+    { stdout: "pipe", stderr: "pipe" },
+  );
+  const [exitCode, stderr] = await Promise.all([
+    child.exited,
+    new Response(child.stderr).text(),
+  ]);
+
+  expect(exitCode).toBe(1);
+  expect(stderr).toContain(
+    "INVALID_ARGUMENT: set requires exactly one value flag",
+  );
+  expect(await Bun.file(output).exists()).toBe(false);
+});

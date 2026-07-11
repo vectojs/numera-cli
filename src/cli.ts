@@ -42,22 +42,32 @@ async function run(arguments_: string[]): Promise<string> {
 function parseSetValue(arguments_: string[]): ParsedSetValue {
   let raw: string | undefined;
   let output: string | undefined;
+  let valueFlagCount = 0;
+  const setRaw = (value: string): void => {
+    valueFlagCount++;
+    if (valueFlagCount > 1)
+      throw new CliError(
+        "INVALID_ARGUMENT",
+        "set requires exactly one value flag",
+      );
+    raw = value;
+  };
   for (let index = 0; index < arguments_.length; index += 2) {
     const flag = arguments_[index];
     const value = arguments_[index + 1];
     if (!value)
       throw new CliError("INVALID_ARGUMENT", `Missing value for ${flag}`);
-    if (flag === "--text") raw = value;
+    if (flag === "--text") setRaw(value);
     else if (flag === "--number") {
       if (!Number.isFinite(Number(value)))
         throw new CliError("INVALID_ARGUMENT", `Invalid number: ${value}`);
-      raw = value;
+      setRaw(value);
     } else if (flag === "--boolean") {
       if (value !== "true" && value !== "false")
         throw new CliError("INVALID_ARGUMENT", `Invalid boolean: ${value}`);
-      raw = value.toUpperCase();
+      setRaw(value.toUpperCase());
     } else if (flag === "--formula")
-      raw = value.startsWith("=") ? value : `=${value}`;
+      setRaw(value.startsWith("=") ? value : `=${value}`);
     else if (flag === "--output") output = value;
     else throw new CliError("INVALID_ARGUMENT", `Unknown option: ${flag}`);
   }

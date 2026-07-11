@@ -11,6 +11,10 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+### Fixed
+
+- Reject multiple `set` value flags before reading or writing workbook output.
+
 ### Added
 
 - Safe local `inspect`, `get`, and explicit-output `set` commands for Numera
