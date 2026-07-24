@@ -43,8 +43,8 @@
     "verify": "bun run format:check && bun run lint && bun test && bun run build"
   },
   "dependencies": {
-    "@vectojs/numera-core": "0.3.1",
-    "@vectojs/numera-xlsx": "0.1.0"
+    "@vectojs/numera-core": "0.5.0",
+    "@vectojs/numera-xlsx": "0.1.2"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.0",
